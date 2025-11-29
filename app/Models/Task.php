@@ -6,20 +6,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class Task extends Model
 {
-    //model of tasks 
-    protected $fiilable = [
+    // model of tasks
+    protected $fillable = [
         'nome',
         'user_id',
         'description',
         'status',
-    ],
-   
+    ];
+
     protected $casts = [
-    
         'status' => 'boolean',
     ];
-    public function user(){
+
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
-
 }
